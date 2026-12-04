@@ -1,0 +1,6 @@
+{
+  "name": "B MANIA — Restaurant CRM & Ordering",
+  "description": "Complete restaurant management ERP, CRM, POS, Kitchen Display System, Inventory, Accounts, and Online Ordering platform for B MANIA.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

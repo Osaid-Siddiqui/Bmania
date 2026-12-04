@@ -1,11 +1,32 @@
-<div align="center">
+# B MANIA — Complete Restaurant Management System (Website + CRM + POS + ERP)
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+## Overview
+B MANIA is an integrated restaurant management platform built with React, TypeScript, Vite, Tailwind CSS, Recharts, and Dexie (IndexedDB).
 
-  <h1>Built with AI Studio</h2>
+### Key Capabilities
+- **Coming Soon Landing Page (`/`)**: Centered Coming Soon landing page with `PUBLIC_WEBSITE_ENABLED` feature flag.
+- **Hidden Online Ordering Storefront (`/order/*`)**: Complete digital menu, customizations, coupon application, delivery zone fee calculation, and checkout synced directly to CRM & KDS.
+- **Role-Based CRM Panels (`/crm/login`)**:
+  - **Administrator (`/crm/admin`)**: Full ERP, P&L, reports, user roles, system settings.
+  - **Manager (`/crm/manager`)**: Daily operations, inventory, suppliers, staff attendance & shifts.
+  - **Cashier (`/crm/cashier`, `/crm/pos`)**: Fast POS terminal, cash drawer open/close, receipt printing.
+  - **Kitchen Staff (`/crm/kitchen`)**: Dedicated Kanban Kitchen Display System (KDS) with live timers.
+- **Centralized Persistence**: Runs on IndexedDB via Dexie.js with transactional recipe-based inventory deduction, idempotent purchase receiving, loyalty points, and financial ledger in PKR.
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+## Prototype Login Credentials (Demo Only)
+- **Administrator**: `admin@bmania.local` / `BMania@123`
+- **Manager**: `manager@bmania.local` / `Manager@123`
+- **Cashier**: `cashier@bmania.local` / `Cashier@123`
+- **Kitchen Staff**: `kitchen@bmania.local` / `Kitchen@123`
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Local Setup
+```bash
+npm install
+npm run dev
+```
 
-</div>
+## Production Build & Vercel Deployment
+```bash
+npm run build
+```
+`vercel.json` is preconfigured for React Router v6 SPA routing.

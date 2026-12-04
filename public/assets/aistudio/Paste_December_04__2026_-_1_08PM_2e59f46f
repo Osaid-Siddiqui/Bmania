@@ -1,0 +1,1654 @@
+For B MANIA, I recommend building this as a **complete restaurant ERP + CRM prototype**, rather than just an admin dashboard. The website, POS, inventory, accounts, kitchen, staff and customer management should all communicate with one centralized database.
+
+The most important thing is that the prototype should have working functionality, not just attractive dashboard cards. For example, creating an order should update the customer's order history, sales, inventory and analytics automatically.
+
+Below is a comprehensive prompt you can paste directly into **Lovable.dev**.
+
+# **B MANIA – Complete Website & Restaurant Management CRM Development Prompt**
+
+
+
+Complete development prompt
+
+React + Vite + Supabase-ready
+
+Vercel deployment
+
+
+
+# PROJECT: B MANIA – COMPLETE RESTAURANT MANAGEMENT SYSTEM (WEBSITE + CRM + POS + ERP)
+
+## 1. PROJECT OVERVIEW
+
+Build a premium, modern, fully functional Restaurant Management System for **B MANIA**.
+
+This project consists of two integrated applications:
+
+1. A professional restaurant website with online ordering functionality.
+2. A comprehensive Restaurant CRM / ERP with POS, Admin Dashboard, Inventory, Sales, Accounts, Kitchen Management, Staff Management, Supplier Management and Analytics.
+
+The entire system must operate through one centralized database.
+
+**IMPORTANT: This is currently a functional prototype.**
+
+The public-facing website must initially display a professional COMING SOON landing page. The actual restaurant website and ordering system should be implemented but remain disabled from the main public landing page for now.
+
+The Coming Soon page must have a button labeled:
+
+**"Access Management Dashboard"**
+
+Clicking this button should redirect to the CRM login page.
+
+The CRM must be fully accessible and functional for demonstration purposes.
+
+Do not build a static UI mockup. Build working modules with interconnected data, functioning buttons, forms, tables, filters, calculations, charts, CRUD operations and role-based access.
+
+---
+
+# 2. TECHNOLOGY STACK & ARCHITECTURE
+
+Use the following technologies:
+
+- React.js
+- Vite
+- TypeScript
+- Tailwind CSS
+- shadcn/ui
+- Lucide React icons
+- React Router DOM v6
+- Recharts for analytics
+- Supabase for database and authentication readiness
+- React Hook Form
+- Zod validation
+- Sonner for notifications
+
+Deployment:
+
+- Must be compatible with Vercel.
+- Include a proper vercel.json configuration.
+- Configure SPA routing correctly.
+- Include environment variable examples.
+- Include a README with installation and deployment instructions.
+
+Use React Router DOM v6 with BrowserRouter configured in main.tsx. Do not use TanStack Router.
+
+### Database Architecture
+
+Design the system around relational entities:
+
+- Users
+- Employees
+- Customers
+- Customer Addresses
+- Products
+- Categories
+- Product Variants
+- Add-ons
+- Orders
+- Order Items
+- Payments
+- Inventory Items
+- Inventory Transactions
+- Recipes
+- Suppliers
+- Purchases
+- Expenses
+- Attendance
+- Shifts
+- Salaries
+- Coupons
+- Loyalty Transactions
+- Customer Feedback
+- Activity Logs
+- Notifications
+
+All records must have appropriate IDs, timestamps, relationships and validation.
+
+For the initial prototype, use a persistent local database implementation or Supabase.
+
+Preferred approach:\
+Use Supabase as the future production database, but implement the prototype so it can run immediately without requiring Supabase credentials.
+
+If Supabase environment variables are missing, use a persistent local database layer such as IndexedDB through Dexie.js.
+
+Do not rely exclusively on React state or hardcoded arrays.
+
+Create a centralized data service/repository layer so switching from local storage to Supabase does not require rebuilding the application.
+
+---
+
+# 3. DESIGN SYSTEM – PREMIUM RESTAURANT CRM
+
+Create a professional, high-end SaaS dashboard interface.
+
+The CRM should look like a polished commercial restaurant management platform.
+
+### Design Direction
+
+Use:
+
+- Clean white and light neutral backgrounds.
+- Dark charcoal typography.
+- A sophisticated orange accent color.
+- Subtle borders.
+- Soft shadows.
+- Rounded cards.
+- Consistent spacing.
+- Professional typography.
+- Minimal gradients.
+- Beautiful charts and graphs.
+
+Suggested color palette:
+
+- Primary: #F97316
+- Primary Dark: #EA580C
+- Main Background: #F8FAFC
+- Sidebar: #111827
+- Card Background: #FFFFFF
+- Main Text: #111827
+- Secondary Text: #64748B
+- Success: #16A34A
+- Warning: #EAB308
+- Danger: #DC2626
+- Border: #E5E7EB
+
+Use the B MANIA brand identity throughout the application.
+
+### Layout
+
+Create a persistent dashboard layout with:
+
+**Left Sidebar**
+
+- B MANIA logo.
+- Dashboard.
+- Orders.
+- POS.
+- Kitchen Display.
+- Customers.
+- Products & Menu.
+- Inventory.
+- Suppliers & Purchases.
+- Sales & Reports.
+- Accounts & Expenses.
+- Employees.
+- Marketing & Loyalty.
+- Feedback.
+- Notifications.
+- Activity Logs.
+- Settings.
+
+**Top Navigation**
+
+- Breadcrumb navigation.
+- Global search.
+- Notifications icon.
+- Current date and time.
+- User profile.
+- Role indicator.
+- Logout.
+
+The sidebar must:
+
+- Support collapsed and expanded states.
+- Display icons and labels.
+- Highlight the currently active module.
+- Have smooth transitions.
+- Work perfectly on mobile and desktop.
+
+Use a consistent page layout, card spacing, typography, button sizes and table designs across every module.
+
+Avoid overcrowded dashboards and unnecessary visual elements.
+
+---
+
+# 4. COMING SOON LANDING PAGE
+
+The main public route `/` must display a beautiful Coming Soon page.
+
+This is the only page visible to regular public visitors initially.
+
+### Design
+
+Create a premium restaurant-style landing page.
+
+Include:
+
+- B MANIA logo.
+- Beautiful dark background.
+- Orange accent elements.
+- Restaurant-inspired visual design.
+- Large heading: "SOMETHING DELICIOUS IS COMING"
+- Supporting text: "We're preparing something special. B MANIA is getting ready to serve you."
+- Animated decorative elements.
+- Subtle entrance animations.
+- Professional footer.
+
+Main button:
+
+"ACCESS MANAGEMENT DASHBOARD"
+
+Button redirects to:
+
+`/crm/login`
+
+Do not expose administrative credentials on this page.
+
+### Public Website Feature Flag
+
+Create a configurable setting:
+
+`PUBLIC_WEBSITE_ENABLED=false`
+
+When false:
+
+- `/` displays Coming Soon.
+- CRM remains accessible.
+- Public ordering is not advertised on the landing page.
+
+Implement the actual restaurant website and customer ordering system separately under `/order` and related routes.
+
+These routes should remain available for internal prototype testing but should not be linked from the Coming Soon page.
+
+When the public website is eventually activated, the main landing page can be switched to the actual restaurant homepage without rebuilding the application.
+
+---
+
+# 5. AUTHENTICATION & ROLE-BASED ACCESS
+
+Create a professional CRM login page.
+
+Route:
+
+`/crm/login`
+
+### Prototype Admin Credentials
+
+Create the following local demo account:
+
+Username: `admin@bmania.local`
+
+Password: `BMania@123`
+
+Role: Administrator
+
+These credentials must work immediately in the prototype.
+
+Important:
+
+- Clearly treat these as demonstration-only credentials.
+- Never expose passwords in frontend source code in a production deployment.
+- Implement proper password hashing and secure authentication for production.
+- Add a role-based authentication guard.
+- Protect all CRM routes.
+- Redirect unauthorized users to the login page.
+- Persist demo login sessions across page refreshes.
+- Provide logout functionality.
+
+### Create Four Separate Management Panels
+
+Each role must have its own dashboard and permissions.
+
+**1. ADMIN PANEL**
+
+Full system access.
+
+Can:
+
+- View all modules.
+- Create, edit and delete records.
+- Manage all orders.
+- Manage customers.
+- Manage inventory.
+- Manage employees.
+- Manage suppliers.
+- Manage accounts.
+- Manage products and pricing.
+- View all reports.
+- Configure system settings.
+- Manage user permissions.
+- Access activity logs.
+
+**2. MANAGER PANEL**
+
+Can:
+
+- View business dashboard.
+- Manage orders.
+- Manage customers.
+- Manage inventory.
+- Manage suppliers.
+- Manage purchases.
+- Manage products.
+- View sales reports.
+- Record expenses.
+- Manage employees and attendance.
+- View operational analytics.
+
+Cannot:
+
+- Change administrator credentials.
+- Modify critical system configurations.
+- Delete administrator accounts.
+
+**3. CASHIER PANEL**
+
+Create a dedicated POS-oriented interface.
+
+Can:
+
+- Create walk-in orders.
+- Create manual orders.
+- Search customers.
+- Register new customers.
+- Add products to orders.
+- Apply authorized discounts.
+- Select payment methods.
+- Process cash and simulated online payments.
+- Print or preview receipts.
+- View assigned order history.
+- Manage cash drawer opening and closing.
+
+Cannot access sensitive financial configurations or administrator settings.
+
+**4. KITCHEN STAFF PANEL**
+
+Create a simplified Kitchen Display System (KDS).
+
+Can:
+
+- View incoming orders.
+- View individual order items.
+- See customizations and special instructions.
+- Accept orders.
+- Change order status.
+- Mark items as preparing.
+- Mark orders as ready.
+- View preparation times.
+- Filter pending and completed orders.
+
+Kitchen staff should not have access to:
+
+- Customer financial information.
+- Profit and loss.
+- Supplier payments.
+- Salary information.
+- Administrator settings.
+
+Create separate login accounts for demonstration purposes for all four roles.
+
+Provide a demo role selector on the login page, but keep the administrator login as the primary default account.
+
+---
+
+# 6. ADMIN DASHBOARD
+
+Create a premium analytics dashboard.
+
+Display:
+
+### KPI Cards
+
+- Total Sales Today.
+- Total Orders Today.
+- Total Customers.
+- New Customers.
+- Returning Customers.
+- Total Expenses.
+- Gross Profit.
+- Net Profit.
+- Current Inventory Value.
+- Pending Orders.
+
+Every card must display:
+
+- Relevant icon.
+- Current value.
+- Comparison with previous period.
+- Percentage change where applicable.
+
+### Dashboard Charts
+
+1. Daily Sales Overview.
+2. Weekly Revenue.
+3. Monthly Revenue.
+4. Orders by Status.
+5. Sales by Payment Method.
+6. Top Selling Products.
+7. Product Category Performance.
+8. Customer Acquisition.
+9. Gross Profit vs Expenses.
+
+### Dashboard Widgets
+
+- Recent Orders.
+- Latest Customers.
+- Low Stock Alerts.
+- Pending Purchases.
+- Best-Selling Products.
+- Most Profitable Products.
+- Recent Activity.
+- Today's Order Summary.
+
+Every widget must navigate to its respective module when clicked.
+
+Add date filters:
+
+- Today.
+- Yesterday.
+- Last 7 Days.
+- Last 30 Days.
+- This Month.
+- Custom Date Range.
+
+All dashboard values must be calculated from actual system records.
+
+---
+
+# 7. CUSTOMER CRM MODULE
+
+Route: `/crm/customers`
+
+Create a complete customer relationship management system.
+
+### Customer Database
+
+Each customer profile should include:
+
+- Customer ID.
+- Full Name.
+- Phone Number.
+- Email.
+- Address.
+- City / Area.
+- Registration Date.
+- Customer Type.
+- Total Orders.
+- Total Spending.
+- Average Order Value.
+- Last Order Date.
+- Preferred Products.
+- Customer Notes.
+
+### Customer Segmentation
+
+Automatically categorize customers:
+
+- New Customer.
+- Returning Customer.
+- Regular Customer.
+- Inactive Customer.
+- VIP Customer.
+
+Make segmentation rules configurable.
+
+### Customer Listing
+
+Create a professional data table with:
+
+- Customer Name.
+- Phone.
+- Total Orders.
+- Total Spending.
+- Last Order.
+- Customer Type.
+- Actions.
+
+Features:
+
+- Search.
+- Sorting.
+- Pagination.
+- Filters.
+- Add Customer.
+- Edit Customer.
+- Delete Customer.
+- Export CSV.
+
+### Customer Detail Page
+
+When opening a customer profile, show:
+
+1. Customer information.
+2. Complete order history.
+3. Total orders.
+4. Lifetime spending.
+5. Average order value.
+6. Purchase frequency.
+7. Favorite products.
+8. Customer preferences.
+9. Loyalty points.
+10. Customer feedback.
+
+Add a timeline showing every customer interaction and order.
+
+---
+
+# 8. ORDER MANAGEMENT MODULE
+
+Route: `/crm/orders`
+
+Create a complete order management interface.
+
+### Order Sources
+
+Support:
+
+- Website Orders.
+- Manual Orders.
+- POS Orders.
+- Phone Orders.
+
+### Order Information
+
+Every order must have:
+
+- Unique Order ID.
+- Customer ID.
+- Customer Name.
+- Phone Number.
+- Delivery Address.
+- Order Date.
+- Order Items.
+- Product Customizations.
+- Quantity.
+- Individual Price.
+- Subtotal.
+- Discount.
+- Delivery Fee.
+- Tax if applicable.
+- Final Total.
+- Payment Method.
+- Payment Status.
+- Order Source.
+- Delivery Instructions.
+- Order Status.
+
+### Order Status Workflow
+
+- New.
+- Confirmed.
+- Preparing.
+- Ready.
+- Dispatched.
+- Delivered.
+- Cancelled.
+
+Display statuses using attractive colored badges.
+
+### Order Management Features
+
+- Create Manual Order.
+- Edit Order.
+- View Order Details.
+- Confirm Order.
+- Change Order Status.
+- Assign Delivery.
+- Cancel Order.
+- Record Refund.
+- Update Payment Status.
+- Print Receipt.
+- Search Order ID.
+- Filter by Date.
+- Filter by Status.
+- Filter by Payment Method.
+- Export Orders.
+
+### Order Detail View
+
+Show:
+
+- Complete customer information.
+- Product breakdown.
+- Order timeline.
+- Payment information.
+- Delivery details.
+- Internal notes.
+- Activity history.
+
+Create a live notification whenever a new website order arrives.
+
+---
+
+# 9. POS SYSTEM
+
+Route: `/crm/pos`
+
+Build a functional restaurant POS.
+
+Design it for quick cashier operations.
+
+### POS Layout
+
+Left section:
+
+- Product categories.
+- Product cards.
+- Product images.
+- Product prices.
+- Availability indicators.
+- Product search.
+
+Right section:
+
+- Current order cart.
+- Selected products.
+- Quantity controls.
+- Customizations.
+- Add-ons.
+- Subtotal.
+- Discounts.
+- Delivery charges.
+- Grand total.
+
+### POS Functionality
+
+- Select products.
+- Add products to cart.
+- Increase/decrease quantity.
+- Remove items.
+- Add product notes.
+- Select customer.
+- Register new customer.
+- Select order type.
+- Apply discount.
+- Select payment method.
+- Complete transaction.
+- Generate unique Order ID.
+- Print receipt.
+
+After completing an order, automatically:
+
+- Save the order.
+- Update customer history.
+- Update sales.
+- Deduct inventory based on recipes.
+- Update product sales statistics.
+- Update dashboard KPIs.
+- Create transaction records.
+- Notify the kitchen.
+
+Do not allow duplicate transaction submissions.
+
+---
+
+# 10. KITCHEN DISPLAY SYSTEM
+
+Route: `/crm/kitchen`
+
+Build a visually clear kitchen order screen.
+
+Use a Kanban-style layout.
+
+Columns:
+
+- New Orders.
+- Confirmed.
+- Preparing.
+- Ready.
+
+Each order card must display:
+
+- Order Number.
+- Customer Name or Order Type.
+- Time Received.
+- Products.
+- Quantities.
+- Customizations.
+- Special Instructions.
+- Preparation Timer.
+
+Buttons:
+
+- Accept.
+- Start Preparing.
+- Mark Ready.
+
+Update the main order record whenever kitchen staff changes a status.
+
+Kitchen changes must instantly appear in the order management module.
+
+Use polling or real-time subscriptions depending on the database implementation.
+
+---
+
+# 11. PRODUCT & MENU MANAGEMENT
+
+Route: `/crm/products`
+
+Create complete product management functionality.
+
+### Product Categories
+
+Examples:
+
+- Burgers.
+- Chicken.
+- Beef.
+- Fries.
+- Sandwiches.
+- Drinks.
+- Sides.
+- Desserts.
+- Combos.
+- Special Deals.
+
+Allow administrators to create their own categories.
+
+### Product Fields
+
+- Product ID.
+- Product Name.
+- Category.
+- Product Image.
+- Description.
+- Selling Price.
+- Ingredient Cost.
+- Profit.
+- Profit Margin.
+- Preparation Time.
+- Availability.
+- SKU.
+- Customization Options.
+
+### Product Actions
+
+- Add Product.
+- Edit Product.
+- Delete Product.
+- Duplicate Product.
+- Upload Product Image.
+- Change Price.
+- Toggle Availability.
+- Manage Categories.
+- Manage Add-ons.
+- Manage Combos.
+- Manage Deals.
+
+### Product Profit Calculation
+
+Gross Product Profit:
+
+Selling Price - Ingredient Cost.
+
+Gross Profit Margin:
+
+(Gross Product Profit / Selling Price) × 100.
+
+Display these calculations automatically.
+
+---
+
+# 12. INVENTORY MANAGEMENT
+
+Route: `/crm/inventory`
+
+Create a complete inventory management module.
+
+### Inventory Categories
+
+- Chicken.
+- Beef.
+- Buns.
+- Cheese.
+- Fries.
+- Vegetables.
+- Sauces.
+- Drinks.
+- Packaging.
+- Cooking Oil.
+- Other Materials.
+
+### Inventory Item Fields
+
+- Inventory ID.
+- Item Name.
+- Category.
+- Unit.
+- Current Stock.
+- Minimum Stock.
+- Purchase Cost.
+- Supplier.
+- Expiry Date.
+- Last Purchase Date.
+- Stock Value.
+
+### Stock Operations
+
+- Stock In.
+- Stock Out.
+- Stock Adjustment.
+- Stock Transfer.
+- Record Wastage.
+- Record Expired Items.
+- Inventory Audit.
+
+### Automatic Inventory Deduction
+
+Implement a recipe-based ingredient consumption system.
+
+Example:
+
+Product: Chicken Burger.
+
+Recipe:
+
+- Chicken: 150g.
+- Bun: 1 unit.
+- Cheese: 1 slice.
+- Sauce: 20ml.
+- Packaging: 1 unit.
+
+When a confirmed order is processed, deduct the required quantities from inventory exactly once.
+
+Support cancellation and refund workflows without double-deducting or incorrectly restoring inventory.
+
+Make inventory deduction timing configurable.
+
+### Alerts
+
+- Low Stock.
+- Out of Stock.
+- Expiring Soon.
+- Expired Items.
+
+Display stock alerts on the main dashboard.
+
+---
+
+# 13. SUPPLIERS & PURCHASE MANAGEMENT
+
+Route: `/crm/suppliers`
+
+### Supplier Profiles
+
+- Supplier ID.
+- Company Name.
+- Contact Person.
+- Phone.
+- Email.
+- Address.
+- Supplied Items.
+- Outstanding Balance.
+- Payment Terms.
+
+### Supplier Management
+
+- Add Supplier.
+- Edit Supplier.
+- Delete Supplier.
+- View Supplier Details.
+- Supplier Purchase History.
+- Supplier Payment History.
+
+### Purchase Management
+
+Create purchase orders containing:
+
+- Purchase ID.
+- Supplier.
+- Purchase Date.
+- Items.
+- Quantities.
+- Unit Costs.
+- Total Amount.
+- Payment Status.
+- Invoice Number.
+- Notes.
+
+When a purchase is marked received:
+
+- Automatically increase inventory.
+- Create an inventory transaction.
+- Record the purchase expense or accounts payable.
+- Update supplier outstanding balance.
+
+Prevent duplicate purchase receiving operations.
+
+---
+
+# 14. SALES & REVENUE MANAGEMENT
+
+Route: `/crm/sales`
+
+Create a dedicated sales analytics section.
+
+Display:
+
+- Total Revenue.
+- Total Orders.
+- Total Items Sold.
+- Average Order Value.
+- Cash Sales.
+- Online Sales.
+- Discounts.
+- Refunds.
+- Cancelled Orders.
+
+### Reports
+
+- Daily Sales.
+- Weekly Sales.
+- Monthly Sales.
+- Annual Sales.
+- Product-wise Sales.
+- Category-wise Sales.
+- Payment Method Breakdown.
+- Order Source Breakdown.
+- Best-Selling Products.
+- Least-Selling Products.
+
+Include interactive charts and date filters.
+
+Allow exporting reports to CSV and Excel-compatible files.
+
+---
+
+# 15. ACCOUNTS & PROFIT / LOSS
+
+Route: `/crm/accounts`
+
+Build a proper financial management interface.
+
+### Financial Dashboard
+
+- Total Revenue.
+- Cost of Goods Sold.
+- Gross Profit.
+- Operating Expenses.
+- Net Profit.
+- Outstanding Supplier Payments.
+- Refunds.
+- Cash Balance.
+
+### Expense Management
+
+Expense categories:
+
+- Rent.
+- Salaries.
+- Electricity.
+- Gas.
+- Water.
+- Packaging.
+- Delivery.
+- Maintenance.
+- Marketing.
+- Miscellaneous.
+
+Expense fields:
+
+- Expense ID.
+- Category.
+- Description.
+- Amount.
+- Date.
+- Payment Method.
+- Receipt Attachment.
+- Notes.
+
+### Financial Calculations
+
+Net Sales = Gross Sales - Discounts - Refunds.
+
+Gross Profit = Net Sales - Cost of Goods Sold.
+
+Net Profit = Gross Profit - Operating Expenses.
+
+Ensure refunds, cancellations, taxes and unpaid orders are handled correctly.
+
+Do not count unpaid orders as collected cash.
+
+### Reports
+
+- Daily P&L.
+- Weekly P&L.
+- Monthly P&L.
+- Revenue vs Expenses.
+- Cash Flow.
+- Expense Breakdown.
+- Cash Register Closing.
+
+Create a cash closing feature:
+
+- Opening Cash.
+- Cash Sales.
+- Cash Expenses.
+- Refunds.
+- Expected Cash.
+- Actual Cash.
+- Difference.
+
+---
+
+# 16. EMPLOYEE & STAFF MANAGEMENT
+
+Route: `/crm/employees`
+
+### Employee Profiles
+
+- Employee ID.
+- Full Name.
+- Phone.
+- Email.
+- Address.
+- Job Title.
+- Department.
+- Joining Date.
+- Salary.
+- Employment Status.
+- Assigned Role.
+
+### Attendance
+
+- Clock In.
+- Clock Out.
+- Daily Attendance.
+- Late Arrivals.
+- Absences.
+- Attendance History.
+
+### Shift Management
+
+- Create Shifts.
+- Assign Employees.
+- Shift Start.
+- Shift End.
+- Weekly Schedule.
+
+### Payroll
+
+- Monthly Salary.
+- Payment Date.
+- Salary Status.
+- Deductions.
+- Bonuses.
+- Salary History.
+
+Restrict salary information to authorized roles.
+
+---
+
+# 17. MARKETING & CUSTOMER LOYALTY
+
+Route: `/crm/marketing`
+
+Build a complete marketing management section.
+
+### Coupon Management
+
+- Create Coupon.
+- Coupon Code.
+- Fixed Discount.
+- Percentage Discount.
+- Minimum Order Amount.
+- Maximum Discount.
+- Usage Limit.
+- Expiry Date.
+- Active/Inactive Status.
+
+### Loyalty Program
+
+Create a points-based customer rewards system.
+
+Features:
+
+- Earn Points.
+- Redeem Points.
+- Customer Points Balance.
+- Loyalty Transaction History.
+- VIP Customer Rewards.
+
+Make earning and redemption rules configurable.
+
+### Campaign Management
+
+- Customer Segmentation.
+- Repeat Customer Campaigns.
+- Birthday Offers.
+- Inactive Customer Campaigns.
+- Promotional Offers.
+
+Implement campaign previews and a simulated WhatsApp notification workflow.
+
+Do not pretend that WhatsApp messages have been delivered without a real API integration.
+
+---
+
+# 18. CUSTOMER FEEDBACK
+
+Route: `/crm/feedback`
+
+Create a feedback management system.
+
+Display:
+
+- Customer Name.
+- Order ID.
+- Rating.
+- Feedback Message.
+- Submission Date.
+- Status.
+
+Allow administrators to:
+
+- View Feedback.
+- Filter Ratings.
+- Mark Feedback Resolved.
+- Add Internal Notes.
+- Identify Negative Reviews.
+
+Display average customer ratings on the dashboard.
+
+---
+
+# 19. NOTIFICATIONS & ACTIVITY LOGS
+
+Routes:
+
+- `/crm/notifications`
+- `/crm/activity`
+
+### Notifications
+
+Create a notification center.
+
+Notify administrators and relevant staff when:
+
+- A new online order arrives.
+- An order is cancelled.
+- An order is ready.
+- Inventory becomes low.
+- A product becomes unavailable.
+- A purchase is received.
+- A supplier payment becomes due.
+- A new customer registers.
+
+Include:
+
+- Notification title.
+- Description.
+- Timestamp.
+- Read/Unread status.
+- Related module link.
+
+### Activity Logs
+
+Track important operations:
+
+- User login.
+- New orders.
+- Order status changes.
+- Product updates.
+- Inventory adjustments.
+- Purchases.
+- Expense entries.
+- Employee changes.
+- Refunds.
+- System setting changes.
+
+Store the acting user, action, timestamp and related record.
+
+---
+
+# 20. PUBLIC RESTAURANT WEBSITE & ONLINE ORDERING
+
+Routes:
+
+- `/order`
+- `/order/menu`
+- `/order/cart`
+- `/order/checkout`
+- `/order/confirmation/:orderId`
+- `/order/track/:orderId`
+
+Build a professional B MANIA restaurant website.
+
+The website should be fully implemented but hidden from the main Coming Soon landing page until activated.
+
+### Website Homepage
+
+Include:
+
+- Hero section.
+- B MANIA branding.
+- Featured Products.
+- Menu Categories.
+- Popular Deals.
+- Restaurant Introduction.
+- Contact Information.
+- Opening Hours.
+- Footer.
+
+### Digital Menu
+
+Display:
+
+- Product Images.
+- Product Names.
+- Descriptions.
+- Prices.
+- Categories.
+- Customization Options.
+- Add-ons.
+- Availability.
+
+### Shopping Cart
+
+Customers can:
+
+- Add Products.
+- Remove Products.
+- Change Quantities.
+- Customize Products.
+- Add Special Instructions.
+- Apply Coupons.
+- View Subtotal.
+- View Delivery Charges.
+- View Total.
+
+### Checkout
+
+Support:
+
+- Customer Name.
+- Phone.
+- Email.
+- Delivery Address.
+- Area / Location.
+- Delivery Instructions.
+- Payment Method.
+
+Allow:
+
+- Guest Checkout.
+- Customer Account Checkout.
+
+Payment methods:
+
+- Cash on Delivery.
+- Simulated Online Payment.
+
+Clearly label simulated payments as demonstrations. Do not claim real payments are processed.
+
+### Delivery Charges
+
+Create configurable delivery zones.
+
+Allow administrators to:
+
+- Add Delivery Areas.
+- Set Delivery Charges.
+- Set Minimum Order Values.
+- Enable/Disable Areas.
+
+Calculate the correct delivery fee during checkout.
+
+### Automatic CRM Integration
+
+This is a critical requirement.
+
+Whenever a customer submits an online order:
+
+1. Generate a unique Order ID.
+2. Create or identify the customer.
+3. Save customer details.
+4. Save delivery address.
+5. Save all selected products.
+6. Save customizations and add-ons.
+7. Save quantities.
+8. Save subtotal and discount.
+9. Calculate delivery charges.
+10. Save final order amount.
+11. Save payment method and payment status.
+12. Set initial order status to New.
+13. Create a CRM notification.
+14. Display the new order in Order Management.
+15. Display the order in the Kitchen Display System.
+16. Update the customer's order history.
+
+Prevent duplicate customers using phone number as the primary matching identifier.
+
+Do not duplicate customers when they place multiple orders.
+
+---
+
+# 21. SYSTEM SETTINGS
+
+Route: `/crm/settings`
+
+Create settings sections:
+
+- General Settings.
+- Restaurant Information.
+- Logo and Branding.
+- Contact Information.
+- Currency.
+- Tax Configuration.
+- Delivery Zones.
+- Payment Methods.
+- Order Settings.
+- Inventory Settings.
+- Loyalty Settings.
+- User Management.
+- Role Permissions.
+- Website Activation.
+- Backup & Export.
+
+Create a website activation toggle:
+
+`PUBLIC_WEBSITE_ENABLED`
+
+Default: false.
+
+When activated, allow the public restaurant homepage to replace the Coming Soon landing page.
+
+---
+
+# 22. GLOBAL SEARCH & DATA EXPORT
+
+Implement a global search feature.
+
+Search across:
+
+- Customers.
+- Orders.
+- Products.
+- Suppliers.
+- Employees.
+
+Add export capabilities:
+
+- CSV.
+- Excel-compatible spreadsheets.
+- PDF reports.
+- Printable receipts.
+
+Reports should respect selected date filters.
+
+---
+
+# 23. IMPORTANT BUSINESS LOGIC & DATA CONNECTIONS
+
+The system must maintain consistent relationships across every module.
+
+Implement these automated workflows:
+
+### Workflow A: Website Order
+
+Customer places an order → Customer CRM updates → Order Management updates → Notification appears → Kitchen receives order → Sales updates → Inventory is deducted at the configured processing stage → Profit reports update.
+
+### Workflow B: POS Order
+
+Cashier creates an order → Payment recorded → Order saved → Customer history updated → Kitchen notified → Inventory updated → Sales dashboard updated.
+
+### Workflow C: Purchase
+
+Purchase order created → Supplier selected → Purchase received → Inventory increases → Purchase transaction recorded → Supplier balance updated.
+
+### Workflow D: Expense
+
+Expense created → Expense ledger updated → Financial dashboard updated → Net profit recalculated.
+
+### Workflow E: Order Cancellation
+
+Order cancelled → Order status updated → Financial records adjusted → Inventory restored only if previously deducted and the items are eligible for restocking → Customer history updated.
+
+### Workflow F: Customer Loyalty
+
+Completed eligible order → Loyalty points calculated → Customer points updated → Loyalty transaction recorded.
+
+### Workflow G: Kitchen
+
+Kitchen accepts order → Status changes to Confirmed → Kitchen starts preparing → Status changes to Preparing → Order marked Ready → Cashier/manager dashboard updated.
+
+All workflows must avoid duplicate transactions and repeated inventory deductions.
+
+Use database transactions where supported.
+
+---
+
+# 24. UI/UX QUALITY REQUIREMENTS
+
+The CRM must look like a finished commercial SaaS product.
+
+Important design instructions:
+
+- Consistent spacing throughout all pages.
+- Consistent typography.
+- Consistent button dimensions.
+- Professional data tables.
+- Beautiful modal dialogs.
+- Proper empty states.
+- Skeleton loading states.
+- Confirmation dialogs before destructive actions.
+- Toast notifications after successful operations.
+- Form validation.
+- Search and filtering.
+- Responsive charts.
+- Smooth navigation.
+- No unnecessary animations.
+- No horizontal overflow.
+- No broken layouts.
+- No oversized cards.
+- No inconsistent colors.
+- No placeholder buttons that do nothing.
+
+All CRUD operations must work.
+
+Every button must have a real action.
+
+All forms must validate input.
+
+All data must persist after refreshing the browser.
+
+Use reusable components for tables, forms, cards, modals, status badges and page headers.
+
+---
+
+# 25. SAMPLE DEMO DATA
+
+Prepopulate the prototype with realistic B MANIA demonstration data.
+
+Include:
+
+- 15 sample customers.
+- 20 sample products.
+- 8 product categories.
+- 15 sample orders.
+- 12 inventory ingredients.
+- 5 suppliers.
+- 8 sample expenses.
+- 5 employees.
+- Sample purchase records.
+- Sample loyalty transactions.
+
+Create realistic sample order statuses, payment methods and customer histories.
+
+Use restaurant-related product images and realistic pricing.
+
+All sample data must be editable and deletable.
+
+Clearly distinguish demonstration records from real business transactions.
+
+---
+
+# 26. FINAL TESTING & DELIVERY REQUIREMENTS
+
+Before considering the prototype complete, verify:
+
+1. Admin login works.
+2. Manager login works.
+3. Cashier login works.
+4. Kitchen login works.
+5. Role permissions work.
+6. Coming Soon page works.
+7. CRM redirect works.
+8. Admin dashboard displays real calculated values.
+9. Customer CRUD works.
+10. Order CRUD works.
+11. POS creates orders.
+12. Kitchen updates order statuses.
+13. Product management works.
+14. Inventory deduction works.
+15. Purchase receiving updates inventory.
+16. Supplier records work.
+17. Expense records work.
+18. Sales calculations work.
+19. Profit calculations work.
+20. Loyalty points work.
+21. Notifications work.
+22. Data persists after refresh.
+23. Customer website orders appear in CRM.
+24. CSV export works.
+25. Responsive layouts work.
+26. Vercel routing works.
+
+### Final Deliverable
+
+Deliver a complete, professional B MANIA Restaurant Management System prototype.
+
+The final application must include:
+
+- Coming Soon public landing page.
+- CRM authentication.
+- Administrator Dashboard.
+- Manager Panel.
+- Cashier POS Panel.
+- Kitchen Staff Panel.
+- Customer CRM.
+- Order Management.
+- Inventory Management.
+- Product Management.
+- Supplier Management.
+- Sales Analytics.
+- Accounts and Profit/Loss.
+- Employee Management.
+- Marketing and Loyalty.
+- Customer Feedback.
+- Notifications.
+- Activity Logs.
+- System Settings.
+- Hidden but functional public restaurant ordering website.
+
+**MOST IMPORTANT:**
+
+Do not prioritize the dashboard appearance over actual functionality.
+
+Every module must be connected to the centralized data layer.
+
+The prototype should demonstrate a realistic end-to-end restaurant operation, from customer ordering to kitchen preparation, inventory deduction, payment recording, sales analytics and profit calculations.
+
+Build this as one integrated application, not separate disconnected dashboards.
+
+Make the final UI polished, consistent, premium, responsive and ready for Vercel deployment.
+
+What is this?
+
+## **Recommended application structure**
+
+This is how I recommend organizing the routes and panels.
+
+**B MANIA – Public Website**
+
+Coming Soon
+
+`/` → Coming Soon
+
+`/order` → Customer ordering preview
+
+`/order/menu` → Digital menu
+
+`/order/checkout` → Checkout
+
+**Centralized CRM**
+
+Functional prototype
+
+`/crm/login` → Authentication
+
+**Administrator**
+
+Full access
+
+`/crm/admin`
+
+**Manager**
+
+Operations
+
+`/crm/manager`
+
+**Cashier**
+
+POS
+
+`/crm/cashier`
+
+**Kitchen Staff**
+
+Kitchen
+
+`/crm/kitchen`
+
+SHARED DATA LAYER
+
+**Centralized Database**
+
+Customers
+
+Orders
+
+Inventory
+
+Products
+
+Suppliers
+
+Accounts
+
+Employees
+
+Payments
+
+Analytics
+
+## **Important recommendations before development**
+
+There are three things I particularly recommend:
+
+**1. Use a real persistent database architecture.**
+
+Even though this is a prototype, don't build everything using temporary React state. Use IndexedDB for an immediately runnable local prototype, with a repository layer designed for future Supabase integration. This will prevent you from having to rebuild the CRM later.
+
+**2. Make the four panels genuinely different.**
+
+The cashier shouldn't see the same dashboard as the administrator. Kitchen staff should get a large, easy-to-read order screen, while managers should focus on business operations.
+
+**3. Keep the Coming Soon page separate from the CRM.**
+
+The public should never see the administrative system unless they access the CRM login URL.
+
+## **Prototype login credentials**
+
+**Administrator Demo Account**
+
+Ready to configure
+
+Username
+
+`admin@bmania.local`
+
+&#x20;Copy
+
+Password
+
+`BMania@123`
+
+&#x20;Copy
+
+These are prototype credentials, not production credentials. Configure the other role accounts in the application.
+
+**My recommended development order:** First build the complete design system, Coming Soon page and authentication. Then build the Admin Dashboard and shared database. Next implement Orders, POS, Kitchen and Customers. After that, build Inventory, Accounts, Suppliers, Employees and Analytics. Finally connect the customer ordering website and test the complete order-to-profit workflow.
+
+This approach will give B MANIA a prototype that you can actually demonstrate to the client, rather than just showing them attractive screenshots.
